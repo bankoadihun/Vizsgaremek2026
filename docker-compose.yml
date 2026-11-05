@@ -1,0 +1,36 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: vendtrack-app
+    restart: unless-stopped
+    working_dir: /app
+    volumes:
+      - .:/app
+    ports:
+      - "8080:8080"
+      - "5000:5000"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:8080;http://+:5000
+    stdin_open: true
+    tty: true
+
+  # Opcionális adatbázis konténer a rendszertervhez (később aktiválható szükség esetén)
+  # db:
+  #   image: mariadb:11.4
+  #   container_name: vendtrack-db
+  #   restart: unless-stopped
+  #   environment:
+  #     MYSQL_ROOT_PASSWORD: vendtrack_root_pass
+  #     MYSQL_DATABASE: vendtrack_db
+  #     MYSQL_USER: vendtrack_user
+  #     MYSQL_PASSWORD: vendtrack_pass
+  #   ports:
+  #     - "3306:3306"
+  #   volumes:
+  #     - db_data:/var/lib/mysql
+
+# volumes:
+#   db_data:

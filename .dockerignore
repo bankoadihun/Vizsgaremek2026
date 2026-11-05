@@ -1,0 +1,22 @@
+# Git és IDE fájlok
+.git
+.gitignore
+.vs
+.vscode
+.idea
+*.suo
+*.user
+
+# Build kimenetek (.NET)
+**/bin/
+**/obj/
+
+# Naplók és ideiglenes fájlok
+*.log
+tmp/
+temp/
+
+# Node / Frontend modulok (ha később lesz)
+**/node_modules/
+**/dist/
+**/build/

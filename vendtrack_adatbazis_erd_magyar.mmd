@@ -1,0 +1,138 @@
+erDiagram
+    %% =========================================================================
+    %% VendTrack – Ipari Flotta- és Készletmenedzsment ERD
+    %% Hierarchikusan rendezett relációk (fentről lefelé mutató tiszta vonalak)
+    %% =========================================================================
+
+    %% 1. FELSŐ SZINT: Törzsadatok -> Kapcsolt entitások
+    Szerepkorok ||--o{ Munkatarsak : "tartalmaz"
+    Kategoriak ||--o{ Termekek : "besorol"
+
+    %% 2. KÖZÉPSŐ SZINT: Automata flotta & Fizikai készlet / Kassza
+    Automatak ||--o{ Rekeszek : "tartalmaz"
+    Termekek ||--o{ Rekeszek : "feltoltve"
+    Automatak ||--o{ KasszaCimletek : "tarol"
+
+    %% 3. ALSÓ SZINT: Műveletek, Vásárlások és Telemetria
+    Automatak ||--o{ Hibajelzesek : "general"
+    Automatak ||--o{ Tranzakciok : "kiszolgal"
+    Termekek ||--o{ Tranzakciok : "ertekesit"
+    Automatak ||--o{ KarbantartasiNaplo : "naploz"
+    Munkatarsak ||--o{ KarbantartasiNaplo : "vegez"
+
+    %% 4. SZÁMLÁZÁS (Opcionális 1:1 kapcsolat a tranzakcióhoz)
+    Tranzakciok ||--o| SzamlazasiAdatok : "kiallit"
+
+    %% =========================================================================
+    %% ENTITÁSOK ÉS MEZŐK DEFINÍCIÓJA
+    %% =========================================================================
+
+    Szerepkorok {
+        int id PK
+        string megnevezes "Admin | Diszpecser | Technikus"
+        string leiras
+        text jogosultsagok
+    }
+
+    Munkatarsak {
+        int id PK
+        int szerepkor_id FK "Szerepkorok.id"
+        string nev
+        string email
+        string jelszo_hash
+        string telefonszam
+        datetime utolso_belepes
+        boolean aktiv
+    }
+
+    Kategoriak {
+        int id PK
+        string kategoria_nev "Uditok | Kavek | Snack"
+        string leiras
+    }
+
+    Termekek {
+        int id PK
+        int kategoria_id FK "Kategoriak.id"
+        string termeknev
+        int egysegar "HUF"
+        int afa_kulcs "Szazalek"
+        string cikkszam
+        string kep_url
+    }
+
+    Automatak {
+        int id PK
+        string gepkod "pl. VEND-BP-01"
+        string telepitesi_helyszin
+        decimal szelesseg_fok
+        decimal hosszusag_fok
+        string halozati_statusz "Online | Offline | Hiba"
+        decimal belso_homerseklet "Celsius"
+        boolean ajto_nyitva
+        datetime utolso_ping
+    }
+
+    Rekeszek {
+        int automata_id PK,FK "Automatak.id (Osszetett kulcs)"
+        string rekesz_szam PK "Spiral kod: A1, A2 (Osszetett kulcs)"
+        int termek_id FK "Termekek.id"
+        int aktualis_db
+        int max_kapacitas
+        string motor_statusz "OK | Elakadt"
+        datetime utoljara_feltoltve
+    }
+
+    KasszaCimletek {
+        int automata_id PK,FK "Automatak.id (Osszetett kulcs)"
+        int cimlet_ertek PK "5..200 Ft erme / 500..20000 Ft bankjegy"
+        string penz_tipus "Erme | Bankjegy"
+        int aktualis_db
+        int max_kapacitas
+        int min_visszajaro_szint
+        datetime utolso_urites
+    }
+
+    Tranzakciok {
+        bigint id PK
+        int automata_id FK "Automatak.id"
+        int termek_id FK "Termekek.id"
+        string rekesz_szam
+        string fizetesi_mod "Keszpenz | Bankkartya"
+        int fizetett_osszeg
+        int bedobott_osszeg
+        int visszajaro_osszeg
+        boolean kiadas_sikeres
+        datetime idobelyeg
+    }
+
+    SzamlazasiAdatok {
+        bigint id PK
+        bigint tranzakcio_id FK "Tranzakciok.id (Egyedi 1:1)"
+        string vevo_nev
+        string adoszam
+        string szamlazasi_cim
+        string email_cim
+        string nav_szamlaszam
+        datetime letrehozva
+    }
+
+    Hibajelzesek {
+        int id PK
+        int automata_id FK "Automatak.id"
+        string hiba_kategoria "Mechanika | Kassza | Hutes"
+        string sulyossag "Info | Figyelmeztetes | Kritikus"
+        string hibakod
+        text leiras
+        boolean megoldva
+        datetime letrehozva
+    }
+
+    KarbantartasiNaplo {
+        int id PK
+        int automata_id FK "Automatak.id"
+        int munkatars_id FK "Munkatarsak.id"
+        string muvelet_tipus "Arufeltoltes | Urites | Javitas"
+        text megjegyzes
+        datetime elvegezve
+    }

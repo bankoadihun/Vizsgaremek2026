@@ -1,0 +1,25 @@
+# .NET / C#
+bin/
+obj/
+*.user
+*.suo
+*.cache
+.vs/
+TestResults/
+
+# Node / Frontend
+node_modules/
+dist/
+.vite/
+
+# Environment & Secrets
+.env
+.env.*
+appsettings.Development.json
+appsettings.Local.json
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
