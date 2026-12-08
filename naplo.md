@@ -152,3 +152,17 @@ Ez a dokumentum rögzíti a projekt fejlesztési lépéseit, a felhasználói k�
   * [`.gitignore`](file:///home/adi293/Documents/Suli/Vizsgaremek/.gitignore)
   * [`naplo.md`](file:///home/adi293/Documents/Suli/Vizsgaremek/naplo.md)
 * **Aktuális projektállapot:** A teljes átdolgozott dokumentáció, a generált képek (`docs/images/`), a 11 táblás ERD, a Docker konfiguráció és a munkanapló feltöltve és szinkronizálva a `bankoadihun/Vizsgaremek2026` GitHub repó `main` ágán.
+
+
+---
+
+## [2026-12-08 20:07] – 12. Lépés: README.md szövegének természetessé tétele és feltöltés GitHubra
+* **Felhasználói kérés:** Az AI-hatású elemek (pl. `> [!TIP]` és `> [!IMPORTANT]` dobozok, túlzott emojik, sablonos fordulatok) eltávolítása a `README.md`-ből, természetes, emberi hangvételre átírás, majd push a GitHubra.
+* **Elvégzett módosítások és műveletek:**
+  * Eltávolítva a `> [!TIP]` és `> [!IMPORTANT]` callout doboz, a felesleges fejléc- és lista-emojik, valamint az AI-os/túl hivatalos megfogalmazások a [`README.md`](file:///home/adi293/Documents/Suli/Vizsgaremek/README.md) fájlból.
+  * Átírva közvetlen, fejlesztői stílusú magyar szövegre a teljes tartalom, a 3 kép, a badge-ek és a 11 táblás Mermaid ERD megtartásával.
+  * Commit és push a `bankoadihun/Vizsgaremek2026` `main` ágára.
+* **Érintett fájlok:**
+  * [`README.md`](file:///home/adi293/Documents/Suli/Vizsgaremek/README.md)
+  * [`naplo.md`](file:///home/adi293/Documents/Suli/Vizsgaremek/naplo.md)
+* **Aktuális projektállapot:** A letisztított, természetes hangvételű `README.md` feltöltve GitHubra.
